@@ -1,0 +1,251 @@
+export interface PORecord {
+  id: string;
+  poNumber: string;
+  poDisplayId: string;
+  poLineItem: string;
+  poItemText: string;
+  fiDocItemText: string;
+  docType: string;
+  onOffContract: "On Contract" | "Off Contract" | string;
+  postingDate: string;
+  postingTimestamp: number;
+  calendarMonth: string;
+  monthIndex: number;
+  calendarQuarter: string;
+  calendarYear: number;
+  purchasingGroup: string;
+  l5Category: string;
+  l6Category: string;
+  l7Family: string;
+  materialNumberRaw: string;
+  materialNumber: string;
+  materialDescription: string;
+  productName: string;
+  packingSize: string;
+  make: string;
+  commodityCode: string;
+  materialGroup: string;
+  region: string;
+  countryPC: string;
+  areaSummary: string;
+  district: string;
+  plant: string;
+  plantName: string;
+  plantCountry: string;
+  plantCity: string;
+  country: string;
+  glAccountDesc: string;
+  vendorNumberRaw: string;
+  vendorNumber: string;
+  vendorName: string;
+  ultimateParent: string;
+  vendorCountry: string;
+  vendorHemisphere: string;
+  incoterm1: string;
+  incoterm2: string;
+  incotermFull: string;
+  documentCurrency: string;
+  amountInDocCurr: number;
+  exchangeRate: number;
+  amountWoTaxUSD: number;
+  taxAmountUSD: number;
+  totalSpendUSD: number;
+  spendInScopeUSD: number;
+  quantity: number;
+  uom: string;
+  uomDescription: string;
+  baselineUSD: number | null;
+  unitPriceUSD: number | null;
+  savingsType: string;
+  savingsUSD: number;
+  savingsPercent: number | null;
+  savingsFlag: string;
+  scopeFlag: string;
+  // Derived PO-level & quality flags
+  poTotalSpendUSD: number;
+  poLineCount: number;
+  isCreditOrReversal: boolean;
+  isZeroQuantity: boolean;
+  isFreightOrVariance: boolean;
+  isValidUnitPricingRow: boolean;
+  isOutlierFlagged: boolean;
+}
+
+export interface ProductPricingStats {
+  key: string;
+  materialNumber: string;
+  materialDescription: string;
+  productName: string;
+  packingSize: string;
+  makeList: string[];
+  uom: string;
+  lineCount: number;
+  validPriceCount: number;
+  poCount: number;
+  vendorCount: number;
+  locationCount: number;
+  totalQuantity: number;
+  totalSpendUSD: number;
+  amountWoTaxUSD: number;
+  weightedAvgUnitPriceUSD: number;
+  meanUnitPriceUSD: number;
+  medianUnitPriceUSD: number;
+  q1UnitPriceUSD: number;
+  q3UnitPriceUSD: number;
+  iqrUnitPriceUSD: number;
+  minUnitPriceUSD: number;
+  maxUnitPriceUSD: number;
+  stdDevUnitPriceUSD: number;
+  cvPercent: number;
+  avgBaselineUSD: number | null;
+  baselineVariancePct: number | null;
+  outlierCount: number;
+  onContractSpendPct: number;
+}
+
+export interface VendorLocationComparisonRow {
+  key: string;
+  materialNumber: string;
+  productName: string;
+  packingSize: string;
+  uom: string;
+  vendorNumber: string;
+  vendorName: string;
+  make: string;
+  vendorCountry: string;
+  country: string;
+  region: string;
+  plant: string;
+  plantName: string;
+  plantCity: string;
+  incotermsUsed: string[];
+  onOffContractMix: string;
+  lineCount: number;
+  poCount: number;
+  totalQuantity: number;
+  totalSpendUSD: number;
+  weightedUnitPriceUSD: number;
+  minUnitPriceUSD: number;
+  maxUnitPriceUSD: number;
+  medianUnitPriceUSD: number;
+  avgBaselineUSD: number | null;
+  vsBaselinePct: number | null;
+  vsProductMedianPct: number | null;
+  priceRankInGroup: number;
+  groupVendorCount: number;
+}
+
+export interface IncotermComparisonRow {
+  incoterm: string;
+  namedPlaces: string[];
+  lineCount: number;
+  poCount: number;
+  vendorCount: number;
+  totalSpendUSD: number;
+  totalQuantity: number;
+  avgOrderQty: number;
+  weightedUnitPriceUSD: number;
+  medianUnitPriceUSD: number;
+  onContractPct: number;
+  avgBaselineVariancePct: number | null;
+}
+
+export interface POEvaluationSummary {
+  poDisplayId: string;
+  poNumber: string;
+  isSettlementDoc: boolean;
+  postingDate: string;
+  postingTimestamp: number;
+  calendarMonth: string;
+  calendarQuarter: string;
+  calendarYear: number;
+  vendorNumber: string;
+  vendorName: string;
+  make: string;
+  country: string;
+  plant: string;
+  plantName: string;
+  plantCity: string;
+  region: string;
+  incoterm1: string;
+  incoterm2: string;
+  incotermFull: string;
+  onOffContract: string;
+  docType: string;
+  lineCount: number;
+  materialsSummary: string;
+  productNames: string[];
+  packingSizes: string[];
+  materialNumbers: string[];
+  totalQuantity: number;
+  uom: string;
+  weightedUnitPriceUSD: number | null;
+  amountWoTaxUSD: number;
+  taxAmountUSD: number;
+  totalPOPriceUSD: number;
+  totalSavingsUSD: number;
+  avgSavingsPct: number | null;
+  evaluationStatus: "Nominal" | "Variance Alert" | "Outlier" | "Credit / Reversal" | "No Baseline" | "Freight / Zero-Qty";
+  lines: PORecord[];
+}
+
+export interface MonthlyTrendPoint {
+  month: string;
+  monthIndex: number;
+  quarter: string;
+  poCount: number;
+  lineCount: number;
+  totalSpendUSD: number;
+  amountWoTaxUSD: number;
+  totalQuantity: number;
+  weightedUnitPriceUSD: number;
+  onContractSpendUSD: number;
+  offContractSpendUSD: number;
+  totalSavingsUSD: number;
+}
+
+export interface GlobalProcurementSummary {
+  totalLines: number;
+  validPricingLines: number;
+  uniquePOs: number;
+  uniqueVendors: number;
+  uniqueMaterials: number;
+  uniqueCountries: number;
+  uniquePlants: number;
+  totalSpendUSD: number;
+  amountWoTaxUSD: number;
+  totalTaxUSD: number;
+  totalSavingsUSD: number;
+  onContractSpendUSD: number;
+  offContractSpendUSD: number;
+  onContractPct: number;
+  creditMemoCount: number;
+  creditMemoTotalUSD: number;
+  zeroQtyCount: number;
+  outlierLineCount: number;
+  weightedUnitPriceUSD: number;
+  medianUnitPriceUSD: number;
+  meanUnitPriceUSD: number;
+  q1UnitPriceUSD: number;
+  q3UnitPriceUSD: number;
+  minUnitPriceUSD: number;
+  maxUnitPriceUSD: number;
+  stdDevUnitPriceUSD: number;
+}
+
+export interface FilterState {
+  search: string;
+  year: string;
+  quarter: string;
+  month: string;
+  productName: string;
+  packingSize: string;
+  make: string;
+  country: string;
+  region: string;
+  plant: string;
+  vendorName: string;
+  incoterm: string;
+  contractStatus: string;
+  excludeCreditsAndZeroQty: boolean;
+}
